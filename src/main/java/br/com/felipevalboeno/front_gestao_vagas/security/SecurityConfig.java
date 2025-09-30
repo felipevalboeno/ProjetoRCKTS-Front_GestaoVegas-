@@ -13,21 +13,15 @@ public class SecurityConfig {
 
     
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
-        http.authorizeHttpRequests(auth -> {
-            auth.requestMatchers("/candidate/login").permitAll()
-            .requestMatchers("/candidate/create").permitAll()
-            .requestMatchers("/candidate/signIn").permitAll();
-            auth.anyRequest().authenticated();
-
-
-
-        })
-
+SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    http
+        .csrf(csrf -> csrf.disable()) // 👈 adiciona isso
+        .authorizeHttpRequests(auth -> auth
+            .requestMatchers("/candidate/login", "/candidate/create", "/company/create", "/company/login", "/candidate/signIn", "/company/signIn").permitAll()
+            .anyRequest().authenticated()
+        )
         .formLogin(form -> form.loginPage("/candidate/login"));
 
-        return http.build();
-
-    }
-    
+    return http.build();
+}
 }

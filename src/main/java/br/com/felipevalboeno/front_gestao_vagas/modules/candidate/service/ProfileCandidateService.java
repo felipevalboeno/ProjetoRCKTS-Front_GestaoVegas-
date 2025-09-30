@@ -4,6 +4,7 @@ package br.com.felipevalboeno.front_gestao_vagas.modules.candidate.service;
 
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -17,7 +18,10 @@ import br.com.felipevalboeno.front_gestao_vagas.modules.candidate.dto.ProfileUse
 
 @Service
 public class ProfileCandidateService {
-    
+
+     @Value("${host.api.gestao.vagas}")
+     private String hostApiGestaoVagas;
+
     public ProfileUserDTO execute(String token){
         RestTemplate rt = new RestTemplate();
         HttpHeaders headers = new HttpHeaders();
@@ -28,7 +32,8 @@ public class ProfileCandidateService {
 
         try {
             
-        var result = rt.exchange("http://3.139.102.156:8080/candidate/", HttpMethod.GET, request, ProfileUserDTO.class);
+        String url = hostApiGestaoVagas.concat("/candidate/");
+        var result = rt.exchange(url, HttpMethod.GET, request, ProfileUserDTO.class);
        
         return result.getBody();
 

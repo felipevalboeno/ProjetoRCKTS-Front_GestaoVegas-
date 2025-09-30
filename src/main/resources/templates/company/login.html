@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Login da Empresa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* efeito frame motion textos empresas e candidato*/
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 min-h-screen flex flex-col">
+
+
+    <!-- Switch de Login -->
+    <div class="flex justify-center mt-5">
+        <div class="flex bg-gray-800 rounded-full p-1">
+            <!-- Botão candidato -->
+            <a href="/candidate/login" id="candidateBtn" class="px-6 py-2 text-sm font-semibold rounded-full transition-all 
+           text-gray-400 hover:text-white">
+                Candidato
+            </a>
+
+            <!-- Botão empresa -->
+            <a href="/company/login" id="companyBtn" class="px-6 py-2 text-sm font-semibold rounded-full transition-all 
+           text-gray-400 hover:text-white ">
+                Empresa
+            </a>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Conteúdo principal centralizado -->
+    <div class="flex flex-col items-center justify-center flex-1 gap-12">
+        <!-- Título centralizado -->
+        <div class="text-white text-4xl font-bold mb-2 font-montserrat">
+            <div>Gestão de Vagas</div>
+            <p class="text-2xl text-center mt-5 text-cyan-300 animate-fadeInUp">Empresas</p>
+        </div>
+
+        <!-- Formulário -->
+        <form action="" th:action="@{/company/signIn}" method="post"
+            class="w-full max-w-md space-y-5 bg-white/20 backdrop-blur-lg rounded-2xl p-8 shadow-xl">
+
+            <div class="flex items-center bg-gray-50 rounded w-96 px-3 border-1 border-transparent
+            focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-400 shadow-lg group">
+                <!-- Ícone Usuário -->
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6 text-gray-500 group-focus-within:text-cyan-500 transition-colors duration-200"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zM6 20c0-3.31 2.69-6 6-6s6 2.69 6 6" />
+                </svg>
+
+                <!-- Input -->
+                <input type="text" name="username"
+                    class="bg-gray-50 text-gray-900 text-md w-full p-3 focus:outline-none rounded"
+                    placeholder="Usuário">
+            </div>
+
+
+            <!-- Senha -->
+            <div class="flex items-center bg-gray-50 rounded w-96 px-3 border-1 border-transparent 
+            focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-400 shadow-lg group">
+                <!-- Ícone Cadeado -->
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6 text-gray-500 group-focus-within:text-cyan-500 transition-colors duration-200"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 11c1.104 0 2 .896 2 2v2H10v-2c0-1.104.896-2 2-2z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M6 11V9a6 6 0 1112 0v2m-1 0H7a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2z" />
+                </svg>
+
+                <!-- Input -->
+                <input type="password" name="password"
+                    class="bg-gray-50 text-gray-900 text-md w-full p-3 focus:outline-none rounded" placeholder="Senha">
+            </div>
+
+            <!-- Mensagem de sucesso -->
+            <div th:if="${success_message}"
+                class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+                <p th:text="${success_message}"></p>
+            </div>
+            <!--Error Login message-->
+            <p class="text-red-400" th:if="${error_message}" th:text="${error_message}"></p>
+
+            <!--Button ENTRAR-->
+            <button
+                class="w-full p-4 rounded-lg text-white font-semibold bg-gradient-to-r from-cyan-600 to-blue-500 hover:from-cyan-500 hover:to-blue-400 transition-all shadow-lg">Entrar</button>
+            <a href="/company/create"
+                class="block text-center text-cyan-600 underline underline-offset-2 hover:text-cyan-500">Criar
+                conta</a>
+        </form>
+    </div>
+
+    <!-- Rodapé fixo ao final da tela -->
+    <footer class="text-gray-500 text-sm text-center p-6">
+        Projeto SpringBoot com TailwindCSS - Desenvolvido por Felipe Valboeno
+    </footer>
+
+</body>
+
+<script>
+    // Ativar botão certo dependendo da URL
+    const path = window.location.pathname;
+
+    if (path.includes("/candidate/login")) {
+        document.getElementById("candidateBtn").classList.add("bg-cyan-600", "text-white");
+        document.getElementById("companyBtn").classList.remove("bg-cyan-600", "text-white");
+        document.getElementById("companyBtn").classList.add("text-gray-400");
+    }
+
+    if (path.includes("/company/login")) {
+        document.getElementById("companyBtn").classList.add("bg-cyan-600", "text-white");
+        document.getElementById("candidateBtn").classList.remove("bg-cyan-600", "text-white");
+        document.getElementById("candidateBtn").classList.add("text-gray-400");
+    }
+</script>
+
+</html>

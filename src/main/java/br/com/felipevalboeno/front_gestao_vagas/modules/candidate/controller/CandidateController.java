@@ -138,10 +138,13 @@ public class CandidateController {
     }
 
     @PostMapping("/create")
-    public String save(CreateCandidateDTO candidate, Model model) {
+    public String save(CreateCandidateDTO candidate, Model model, RedirectAttributes redirectAttributes) {
 
         try {
             this.createCandidateService.execute(candidate);
+             redirectAttributes.addFlashAttribute("success_message", "Cadastro realizado com sucesso! Faça login.");
+              // Redireciona para a tela de login
+            return "redirect:/candidate/login";
 
         } catch (HttpClientErrorException ex) {
 
@@ -150,6 +153,18 @@ public class CandidateController {
 
         model.addAttribute("candidate", candidate);
         return "candidate/create";
+    }
+
+    @GetMapping("/logout")
+    public String logout(HttpSession session) {
+
+
+            SecurityContextHolder.getContext().setAuthentication(null);
+            SecurityContext securityContext = SecurityContextHolder.getContext();
+            session.setAttribute("SPRING_SECURITY_CONTEXT", securityContext);
+            session.setAttribute("token", null);
+
+            return "redirect:/candidate/login";
     }
 
     // Método para obter o token do contexto de segurança

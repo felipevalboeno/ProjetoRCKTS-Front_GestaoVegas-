@@ -3,6 +3,7 @@ package br.com.felipevalboeno.front_gestao_vagas.modules.candidate.service;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -18,6 +19,8 @@ import br.com.felipevalboeno.front_gestao_vagas.modules.candidate.dto.JobDTO;
 // Lógica para buscar vagas de emprego
 @Service
 public class FindJobsService {
+       @Value("${host.api.gestao.vagas}")
+    private String hostApiGestaoVagas;
 
     // Implementação da busca de vagas com base no filtro fornecido
     public List<JobDTO> execute(String token, String filter) {
@@ -28,7 +31,8 @@ public class FindJobsService {
         HttpEntity<Map<String, String>> request = new HttpEntity<>(headers);
 
         // Construção da URL com o parâmetro de filtro
-        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString("http://3.139.102.156:8080/candidate/job")
+        String url = hostApiGestaoVagas.concat("/candidate/job");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(url)
                 .queryParam("filter", filter);
 
 

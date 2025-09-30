@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Cadastro da Empresa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 min-h-screen flex flex-col">
+
+    <!-- Conteúdo principal centralizado -->
+    <div class="flex flex-col items-center justify-center flex-1 gap-5">
+        <!-- Título centralizado -->
+
+        <div class="text-white text-4xl font-bold mb-2 font-montserrat">
+            <div>Cadastre sua Empresa</div>
+        </div>
+
+        <!-- Formulário -->
+        <form id="submitForm" action="" th:action="@{/company/create}" method="post" th:object="${company}"
+       
+            class=" w-full max-w-3xl space-y-4 bg-white/20 backdrop-blur-lg rounded-2xl p-8 shadow-xl">
+            <p class="text-white text-center">Procurando Devs? Crie seu cadastro e bora lá!</p>
+
+<div class="flex flex-row gap-10"> 
+            <!-- Nome Usuário -->
+            <div class="flex items-center bg-gray-50 rounded w-96 px-3 border-1 border-transparent
+            focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-400 shadow-lg group">
+
+
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6 text-gray-500 group-focus-within:text-cyan-500 transition-colors duration-200"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zM6 20c0-3.31 2.69-6 6-6s6 2.69 6 6" />
+                </svg>
+
+                <!-- Input usuário -->
+                <input type="text" name="name" th:field="*{name}"
+                    class="bg-gray-50 text-gray-900 text-md w-full p-3 focus:outline-none rounded"
+                    placeholder="Digite o nome da sua empresa">
+            </div>
+
+            <!-- Usuário -->
+            <div class="flex items-center bg-gray-50 rounded w-96 px-3 border-1 border-transparent
+            focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-400 shadow-lg group">
+
+
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6 text-gray-500 group-focus-within:text-cyan-500 transition-colors duration-200"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M5.121 17.804A9 9 0 1118.879 17.804M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+
+
+                <!-- Input usuário -->
+                <input type="text" name="username" th:field="*{username}"
+                    class="bg-gray-50 text-gray-900 text-md w-full p-3 focus:outline-none rounded"
+                    placeholder="Digite seu Usuário">
+            </div>
+  </div>
+
+  <div class="flex flex-row gap-10"> 
+            <!-- EMAIL Usuário -->
+            <div class="flex items-center bg-gray-50 rounded w-96 px-3 border-1 border-transparent
+            focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-400 shadow-lg group">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6 text-gray-500 group-focus-within:text-cyan-500 transition-colors duration-200"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 12.79V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6.79m0 0l9 5.25 9-5.25M3 12.79V18a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5.21" />
+                </svg>
+
+                <!-- Input email-->
+                <input type="email" name="email" th:field="*{email}"
+                    class="bg-gray-50 text-gray-900 text-md w-full p-3 focus:outline-none rounded"
+                    placeholder="Digite seu melhor E-mail">
+            </div>
+
+            <!-- WEBSITE Usuário -->
+            <div class="flex items-center bg-gray-50 rounded w-96 px-3 border-1 border-transparent
+            focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-400 shadow-lg group">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6 text-gray-500 group-focus-within:text-cyan-500 transition-colors duration-200"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 15h16M9 20h6" />
+                </svg>
+
+
+                <!-- Input WEBSITE  -->
+                <input type="website" name="website" th:field="*{website}"
+                    class="bg-gray-50 text-gray-900 text-md w-full p-3 focus:outline-none rounded"
+                    placeholder="Digite o site da empresa">
+            </div>
+
+        </div>
+
+<div class="flex flex-row gap-10"> 
+            <!-- Senha -->
+            <div class="flex items-center bg-gray-50 rounded w-96 px-3 border-1 border-transparent 
+            focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-400 shadow-lg group">
+                <!-- Ícone Cadeado -->
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6 text-gray-500 group-focus-within:text-cyan-500 transition-colors duration-200"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 11c1.104 0 2 .896 2 2v2H10v-2c0-1.104.896-2 2-2z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M6 11V9a6 6 0 1112 0v2m-1 0H7a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2z" />
+                </svg>
+
+                <!-- Input -->
+                <input type="password" name="password" th:field="*{password}"
+                    class="bg-gray-50 text-gray-900 text-md w-full p-3 focus:outline-none rounded" placeholder="Senha">
+            </div>
+
+            <!-- Confirme Senha -->
+            <div class="flex items-center bg-gray-50 rounded w-96 px-3 border-1 border-transparent 
+            focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-400 shadow-lg group">
+                <!-- Ícone Cadeado -->
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6 text-gray-500 group-focus-within:text-cyan-500 transition-colors duration-200"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 11c1.104 0 2 .896 2 2v2H10v-2c0-1.104.896-2 2-2z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M6 11V9a6 6 0 1112 0v2m-1 0H7a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2z" />
+                </svg>
+
+                <!-- Input -->
+                <input type="password" name="confirmPassword" id="confirmPassword"
+                    class="bg-gray-50 text-gray-900 text-md w-full p-3 focus:outline-none rounded"
+                    placeholder="Confirme sua senha">
+            </div>
+</div>
+
+            <textarea name="description" th:field="*{description}" rows="4"
+                placeholder="Digite uma breve descrição sobre sua empresa..."
+                class="bg-gray-50 text-gray-900 text-md w-full p-3 focus:outline-none rounded"></textarea>
+
+            <!--Error Login message-->
+            <p class="text-red-400 break-words w-full" break-words th:if="${error_message}" th:text="${error_message}">
+            </p>
+            <p class="text-red-400 hidden" id="password_error">A senhas não coincidem</p>
+
+            <!--Button ENTRAR-->
+            <button class="w-full p-4 rounded-lg text-white font-semibold bg-gradient-to-r from-cyan-600 to-blue-500 hover:from-cyan-500 hover:to-blue-400 transition-all shadow-lg">Cadastrar</button>
+            <a href="/company/login"
+                class="block text-center text-cyan-300 hover:text-cyan-200 underline underline-offset-2 text-sm mt-2">Já tem conta? Faça Login</a>
+        </form>
+    </div>
+
+    <!-- Rodapé fixo ao final da tela -->
+   <footer class="text-gray-500 text-sm text-center p-6">© Felipe Valboeno 2025 - Cadastro de Empresa</footer>
+
+</body>
+
+<script>
+
+    const form = document.getElementById('submitForm');
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault(); // Impede o envio padrão do formulário
+
+        const password = form.password.value;
+        const confirmPassword = form.confirmPassword.value;
+
+        if (password !== confirmPassword) {
+            document.getElementById('password_error').classList.remove('hidden');
+            return; // Impede o envio do formulário se as senhas não coincidirem
+            event.preventDefault();
+        }
+
+        // Se as senhas coincidirem, envia o formulário
+        form.submit();
+    });
+</script>
+
+</html>
