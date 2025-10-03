@@ -8,28 +8,39 @@
     <title>Cadastro de Vagas</title>
 
 </head>
-
+                  
 <body class="bg-white h-screen flex flex-col">
-    <nav class="bg-zinc-900 p-4 flex justify-between items-center">
-        <div>
-            <a href="/company/jobs" class="text-white text-lg font-semibold">Cadastro</a>
-        </div>
-        <div>
-            <a href="/company/jobs/list" class="text-white text-lg font-semibold">Listagem</a>
-        </div>
-         <div>
-            <a href="/company/logout" class="text-white text-lg font-semibold">Logout</a>
-        </div>
 
-    </nav>
+ <nav class="bg-cyan-700">
+    <span th:text="${companyName}">Nome da Empresa</span> <!-- aqui -->
+    <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+      <div class="relative flex h-16 items-center justify-between text-white">
+        <div class="space-x-4">
+          <a href="/company/jobs" class="bg-cyan-900 rounded-md px-3 py-2">Cadastro</a>
+          <a href="/company/jobs/list" >Listagem</a>
+          
+         
+        
+        </div>
+        <!-- Direita -->
+                <div>
+                    <a href="/company/logout" class="px-3 py-2">Logout</a>
+                </div>
+      </div>
+    </div>
+  </nav>
+
 
         <div class="flex-grow flex items-center justify-center">
 
+
+
             <div class="bg-gray-200 rounded-lg p-8 w-3/4 max-w-xl shadow-lg backdrop-blur-lg rounded-2xl p-8  shadow-xl">
                <h1 class="text-gray-800 text-3xl mb-6 text-center">Cadastro de Vagas</h1>
-                
+            
                 <form th:action="@{/company/jobs}" th:object="${jobs}" method="post" class="space-y-4">
                     <div>
+                        
                         <label for="" class="text-gray-700 ">Descrição da vaga</label>
                         <input type="text"
                         placeholder="Exemplo: Desenvolvedor Java"

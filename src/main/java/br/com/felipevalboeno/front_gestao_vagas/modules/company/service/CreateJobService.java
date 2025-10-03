@@ -1,6 +1,6 @@
 package br.com.felipevalboeno.front_gestao_vagas.modules.company.service;
 
-import java.util.UUID;
+
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;

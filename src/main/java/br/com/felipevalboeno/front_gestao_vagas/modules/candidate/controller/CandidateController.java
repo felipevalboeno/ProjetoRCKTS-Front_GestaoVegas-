@@ -19,10 +19,12 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import jakarta.servlet.http.HttpSession;
 import br.com.felipevalboeno.front_gestao_vagas.modules.candidate.dto.CreateCandidateDTO;
+import br.com.felipevalboeno.front_gestao_vagas.modules.candidate.service.AppliedJobsService;
 import br.com.felipevalboeno.front_gestao_vagas.modules.candidate.service.ApplyJobService;
 import br.com.felipevalboeno.front_gestao_vagas.modules.candidate.service.CandidateService;
 import br.com.felipevalboeno.front_gestao_vagas.modules.candidate.service.CreateCandidateService;
 import br.com.felipevalboeno.front_gestao_vagas.modules.candidate.service.FindJobsService;
+
 import br.com.felipevalboeno.front_gestao_vagas.modules.candidate.service.ProfileCandidateService;
 import br.com.felipevalboeno.front_gestao_vagas.utils.FormatErrorMessage;
 
@@ -30,6 +32,7 @@ import br.com.felipevalboeno.front_gestao_vagas.utils.FormatErrorMessage;
 @RequestMapping("/candidate")
 public class CandidateController {
 
+   
     @Autowired
     private ApplyJobService applyJobService;
 
@@ -41,6 +44,9 @@ public class CandidateController {
 
     @Autowired
     private CandidateService candidateService;
+
+    @Autowired
+    private AppliedJobsService appliedJobsService;
 
     @Autowired
     private CreateCandidateService createCandidateService;
@@ -110,6 +116,8 @@ public class CandidateController {
 
                 var jobs = this.findJobsService.execute(getToken(), filter);
                 model.addAttribute("jobs", jobs);
+                 
+
 
             }
         } catch (HttpClientErrorException ex) {
@@ -121,11 +129,14 @@ public class CandidateController {
 
     @PostMapping("/job/apply")
     @PreAuthorize("hasRole('CANDIDATE')")
-    public String applyJob(@RequestParam("jobId") UUID jobId) {
+    public String applyJob(@RequestParam("jobId") UUID jobId, RedirectAttributes redirectAttributes) {
+
+         // Chama o serviço para aplicar na vaga
 
         this.applyJobService.execute(getToken(), jobId.toString());
 
-        System.out.println("[controller] -ID do JOB:" + jobId);
+        redirectAttributes.addFlashAttribute("success_message", "Você aplicou para a vaga com sucesso!");
+
         return "redirect:/candidate/jobs";
     }
 
@@ -172,4 +183,20 @@ public class CandidateController {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         return authentication.getDetails().toString();
     }
+
+
+
+@GetMapping("/job/applied")
+@PreAuthorize("hasRole('CANDIDATE')")
+public String appliedJobs(Model model) {
+    try {
+        var jobs = this.appliedJobsService.execute(getToken());
+        model.addAttribute("appliedJobs", jobs);
+    } catch (Exception e) {
+        model.addAttribute("error_message", "Erro ao buscar vagas aplicadas");
+    }
+    return "candidate/applied-jobs";
+}
+
+
 }

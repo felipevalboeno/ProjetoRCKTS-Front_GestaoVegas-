@@ -6,49 +6,78 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.tailwindcss.com"></script>
     <title>Listagem de Vagas</title>
-
 </head>
 
 <body class="bg-white h-screen flex flex-col">
-    <nav class="bg-zinc-900 p-4 flex justify-between items-center">
-        <div>
-            <a href="/company/jobs" class="text-white text-lg font-semibold">Cadastro</a>
-        </div>
-        <div>
-            <a href="/company/jobs/list" class="text-white text-lg font-semibold">Listagem</a>
-        </div>
-         <div>
-            <a href="/company/logout" class="text-white text-lg font-semibold">Logout</a>
-        </div>
+    <!-- NAVBAR -->
+   <body class="bg-white h-screen flex flex-col">
 
-    </nav>
+    <nav class="bg-cyan-700">
+    <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+      <div class="relative flex h-16 items-center justify-between text-white">
+        <div class="space-x-4">
+          <a href="/company/jobs">Cadastro</a>
+          <a href="/company/jobs/list" class="bg-cyan-900 rounded-md px-3 py-2">Listagem</a>
+          
+         
+        
+        </div>
+        <!-- Direita -->
+                <div>
+                    <a href="/company/logout" class="px-3 py-2">Logout</a>
+                </div>
+      </div>
+    </div>
+  </nav>
 
     <p class="text-center text-3xl pt-5">Listagem de Vagas</p>
-        <div class="flex-grow flex justify-center">
 
-           <div class="pb-30 w-9/12 pt-10 max-w-full">
-             <table class="w-full">
+    <div class="flex-grow flex justify-center">
+        <div class="pb-30 w-9/12 pt-10 max-w-full">
+            <table class="w-full">
                 <thead>
                     <tr class="bg-gray-200">
                         <th class="text-left py-2 px-4">ID</th>
                         <th class="text-left py-2 px-4">Descrição</th>
                         <th class="text-left py-2 px-4">Benefícios</th>
                         <th class="text-left py-2 px-4">Level</th>
+                        <th class="text-left py-2 px-4">Ações</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr th:each="job : ${jobs}" class="hover:bg-gray-100">
-                        <td class="border px-4 py-2"  th:text="${job.id}"></td>
+                        <td class="border px-4 py-2" th:text="${job.id}"></td>
                         <td class="border px-4 py-2" th:text="${job.description}"></td>
                         <td class="border px-4 py-2" th:text="${job.benefits}"></td>
                         <td class="border px-4 py-2" th:text="${job.level}"></td>
+                        <td class="border px-4 py-2">
+                            <!-- Formulário para deletar -->
+                            <form th:action="@{/company/jobs/delete}" method="post" 
+                                  onsubmit="return confirm('Tem certeza que deseja deletar esta vaga?');">
+                                <input type="hidden" name="jobId" th:value="${job.id}" />
+                                <button type="submit" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+                                    Remover
+                                </button>
+                            </form>
+                        </td>
                     </tr>
                 </tbody>
             </table>
-           </div>
+            <div class="w-9/12 mx-auto mt-5">
+    <!-- Sucesso -->
+    <div th:if="${success_message}" 
+         class="bg-green-100 text-green-800 px-4 py-2 rounded mb-4">
+        <span th:text="${success_message}"></span>
+    </div>
 
+    <!-- Erro -->
+    <div th:if="${error_message}" 
+         class="bg-red-100 text-red-800 px-4 py-2 rounded mb-4">
+        <span th:text="${error_message}"></span>
+    </div>
+</div>
         </div>
-
+    </div>
     
 </body>
 

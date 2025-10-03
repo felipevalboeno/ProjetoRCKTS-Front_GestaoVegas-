@@ -12,6 +12,7 @@ import org.springframework.web.client.RestTemplate;
 
 import br.com.felipevalboeno.front_gestao_vagas.modules.candidate.dto.Token;
 
+
 @Service
 public class LoginCompanyService {
 
@@ -36,7 +37,8 @@ public class LoginCompanyService {
         String url = hostApiGestaoVagas.concat("/company/auth");
 
         var result = rt.postForObject(url,request, Token.class);
-
+// Faz o post e recebe o retorno já como CompanyTokenDTO
+        
   
         return result;
 

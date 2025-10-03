@@ -55,4 +55,9 @@ public class FindJobsService {
         }
 
     }
+
+    public Object findAppliedJobs(String token) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'findAppliedJobs'");
+    }
 }

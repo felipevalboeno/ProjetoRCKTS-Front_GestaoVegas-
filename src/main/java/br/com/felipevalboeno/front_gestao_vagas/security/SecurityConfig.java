@@ -17,7 +17,7 @@ SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
     http
         .csrf(csrf -> csrf.disable()) // 👈 adiciona isso
         .authorizeHttpRequests(auth -> auth
-            .requestMatchers("/candidate/login", "/candidate/create", "/company/create", "/company/login", "/candidate/signIn", "/company/signIn").permitAll()
+            .requestMatchers("/candidate/login", "/candidate/create", "/company/create", "/company/login", "/candidate/signIn", "/company/signIn", "/candidate/job/applied", "/company/jobs/delete").permitAll()
             .anyRequest().authenticated()
         )
         .formLogin(form -> form.loginPage("/candidate/login"));

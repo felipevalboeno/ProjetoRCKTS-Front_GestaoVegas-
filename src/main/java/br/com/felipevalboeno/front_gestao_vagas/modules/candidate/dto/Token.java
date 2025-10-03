@@ -2,7 +2,7 @@ package br.com.felipevalboeno.front_gestao_vagas.modules.candidate.dto;
 
 import java.util.List;
 
-import lombok.Builder;
+
 import lombok.Data;
 
 

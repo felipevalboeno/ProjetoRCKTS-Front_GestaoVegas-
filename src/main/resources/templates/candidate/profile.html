@@ -19,6 +19,8 @@
                 <div class="space-x-4">
                     <a href="/candidate/profile" class="bg-cyan-900 rounded-md px-3 py-2">Profile</a>
                     <a href="/candidate/jobs">Vagas</a>
+                     <a href="/candidate/job/applied">Vagas Aplicadas</a>
+                    
                 </div>
 
                 <!-- Direita -->
@@ -56,15 +58,15 @@
                     <h3 class="font-semibold text-gray-900 mb-3">Informações Pessoais</h3>
                     <p>
                         <span class="font-medium">Usuário:</span>
-                        <span th:text="${user.username}">email@teste.com</span>
+                        <span th:text="${user.username}"></span>
                     </p>
                     <p>
                         <span class="font-medium">Email:</span>
-                        <span th:text="${user.email}">email@teste.com</span>
+                        <span th:text="${user.email}"></span>
                     </p>
                     <p>
                         <span class="font-medium">Descrição:</span>
-                        <span th:text="${user.description}">email@teste.com</span>
+                        <span th:text="${user.description}">/span>
                     </p>
                 </div>
                 <div>
